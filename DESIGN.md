@@ -129,6 +129,7 @@ Firmware uses Arduino pin names (`D2`, `D3`) with the core's default "by Arduino
 
 - **LED current:** keep it at or under about 15 to 20 mA. With 3.3 V from the pin, a 220 Ω resistor from the kit gives roughly 5 to 7 mA for a red LED, which is bright enough and well under the 40 mA pin limit.
 - **LED path (R2, R3):** PWM pin → series resistor → relay COM → relay NO → LED anode → LED cathode → GND. When the relay is open, the LED is off no matter what the PWM pin does.
+- **No-relay LED path (`USE_RELAY` 0 in `config.h`):** PWM pin (D3) → series resistor → LED anode → LED cathode → GND. The fade alone turns the LED on and off, and D2 is unused. Use it to test the LED before the relay circuit is built, or if the team drops R3.
 - **Relay coil:** about 70 mA at 5 V (per Songle's SRD datasheet). That's too much for a GPIO, so the PN2222 switches it:
   - Relay coil goes between VBUS and the PN2222 collector; the emitter goes to GND.
   - Base resistor of about 1 kΩ from D2. That gives about 2.6 mA of base current, enough to saturate the transistor at 70 mA.

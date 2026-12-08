@@ -4,11 +4,16 @@
 
 #include <Arduino.h>
 
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.1.1"
+
+// 1 = LED path goes through the relay contacts (D3 -> resistor -> relay COM/NO -> LED -> GND),
+//     and D2 drives the relay through the PN2222.
+// 0 = no relay: LED wired straight from D3 through its resistor to GND. D2 is left unused.
+#define USE_RELAY 0
 
 // --- Pins (Arduino pin names; work with either "Pin Numbering" menu setting) ---
-constexpr uint8_t PIN_LED_PWM = D3;  // GPIO6: series resistor -> relay COM/NO -> 5 mm LED
-constexpr uint8_t PIN_RELAY   = D2;  // GPIO5: PN2222 base resistor. HIGH = relay energized
+constexpr uint8_t PIN_LED_PWM = D3;  // GPIO6: series resistor -> (relay COM/NO if USE_RELAY) -> 5 mm LED
+constexpr uint8_t PIN_RELAY   = D2;  // GPIO5: PN2222 base resistor. HIGH = relay energized. Unused if USE_RELAY is 0
 
 // Onboard RGB LED, active-low (LOW = on). Some early boards have green and blue
 // swapped; if the "connecting" blink shows green, swap these two lines.
@@ -25,7 +30,7 @@ constexpr uint8_t  PWM_RES_BITS = 8;     // duty 0 to 255
 constexpr uint8_t  PING_CYCLES        = 3;
 constexpr uint32_t PING_HALF_CYCLE_MS = 250;  // fade up 250 ms, fade down 250 ms
 constexpr uint8_t  PING_FADE_STEPS    = 50;   // ~5 ms per step
-constexpr uint32_t RELAY_SETTLE_MS    = 20;   // relay operate time is under 10 ms
+constexpr uint32_t RELAY_SETTLE_MS    = 20;   // relay operate time is under 10 ms (USE_RELAY only)
 
 // --- Status LED ---
 constexpr uint32_t STATUS_BLINK_HALF_MS  = 250;  // blue blink at ~2 Hz

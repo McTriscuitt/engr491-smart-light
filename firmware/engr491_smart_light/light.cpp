@@ -8,10 +8,12 @@
 // Only this file needs to change if the core is upgraded.
 
 void lightInit() {
+#if USE_RELAY
   // Relay off before anything else: set the level, then make it an output.
   digitalWrite(PIN_RELAY, LOW);
   pinMode(PIN_RELAY, OUTPUT);
   digitalWrite(PIN_RELAY, LOW);
+#endif
 
   ledcSetup(PWM_CHANNEL, PWM_FREQ_HZ, PWM_RES_BITS);
   ledcAttachPin(PIN_LED_PWM, PWM_CHANNEL);
@@ -23,7 +25,11 @@ void lightSetDuty(uint8_t duty) {
 }
 
 void lightSetRelay(bool on) {
+#if USE_RELAY
   digitalWrite(PIN_RELAY, on ? HIGH : LOW);
+#else
+  (void)on;  // no relay: the LED is controlled by PWM duty alone
+#endif
 }
 
 namespace {
@@ -47,8 +53,10 @@ void fade(bool up) {
 
 void lightRunPingPattern() {
   lightSetDuty(0);
+#if USE_RELAY
   lightSetRelay(true);
   delay(RELAY_SETTLE_MS);
+#endif
 
   for (uint8_t cycle = 0; cycle < PING_CYCLES; cycle++) {
     fade(true);
@@ -56,5 +64,7 @@ void lightRunPingPattern() {
   }
 
   lightSetDuty(0);
+#if USE_RELAY
   lightSetRelay(false);
+#endif
 }

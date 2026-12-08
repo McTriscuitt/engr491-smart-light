@@ -1,7 +1,8 @@
 // engr491-smart-light firmware, iteration 1 (DESIGN.md Section 5).
 //
-// Arduino Nano ESP32 polls the server over HTTPS. On a ping it closes the relay,
-// fades the 5 mm LED up and down 3 times (~1.5 s), opens the relay and acks.
+// Arduino Nano ESP32 polls the server over HTTPS. On a ping it fades the 5 mm LED
+// up and down 3 times (~1.5 s) and acks. With USE_RELAY 1 (config.h) it also closes
+// the relay before the fades and opens it after.
 //
 // Wi-Fi states (onboard RGB):
 //   CONNECTING       blue blinking      -> CONNECTED_FLASH, or WIFI_FAILED on timeout
@@ -89,7 +90,7 @@ static void runPoll() {
 }
 
 void setup() {
-  // The 5 mm LED must never light at boot: relay off and PWM at 0 first.
+  // The 5 mm LED must never light at boot: PWM at 0 (and relay off, if used) first.
   lightInit();
   statusLedInit();
   Serial.begin(115200);

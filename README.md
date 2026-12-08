@@ -3,7 +3,7 @@
 ENGR 491 Engineering Capstone I prototype (Regent University).
 Team: Tristan DeOrnellis (software, server, security) and Alex Wang (hardware, circuit, enclosure).
 
-You click **Ping** on a small web dashboard hosted on Railway. An Arduino Nano ESP32 that polls the server over HTTPS picks up the ping. It closes a relay and fades a 5 mm LED up and down 3 times, then reports back. The dashboard shows which board is online, its delivery time and its round-trip time.
+You click **Ping** on a small web dashboard hosted on Railway. An Arduino Nano ESP32 that polls the server over HTTPS picks up the ping. It fades a 5 mm LED up and down 3 times (through a relay, if `USE_RELAY` is on), then reports back. The dashboard shows which board is online, its delivery time and its round-trip time.
 
 The full spec is in [DESIGN.md](DESIGN.md).
 
@@ -80,6 +80,13 @@ Copy `firmware/engr491_smart_light/secrets.example.h` to `secrets.h` in the same
 - `SERVER_HOST`: the Railway hostname only, without `https://`
 
 `secrets.h` is gitignored. Never commit it.
+
+### Relay or no relay
+
+`USE_RELAY` in `config.h` picks the LED circuit:
+
+- `0` (current default): no relay. D3 → 220 Ω resistor → LED anode (long leg) → LED cathode (short leg, flat side) → GND. D2 is unused.
+- `1`: the relay circuit in DESIGN.md 4.3. D2 drives the relay through the PN2222, and the LED path runs through the relay's COM/NO contacts.
 
 ### Pinned versions
 
